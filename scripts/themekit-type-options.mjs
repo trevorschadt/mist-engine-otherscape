@@ -1,6 +1,59 @@
-Hooks.on("renderMistEngineItemThemekitSheet", async (app, element) => {
-    if (game.system.id !== "mist-engine-fvtt") return;
+const systemId = "mist-engine-fvtt";
+const categoryAliases = new Map([
+    ["os-noise", "noise"], ["litm-origin", "noise"],
+    ["os-mythos", "mythos"], ["litm-adventure", "mythos"],
+    ["os-self", "self"], ["litm-greatness", "self"],
+]);
+const normalizeCategory = value => categoryAliases.get(value) ?? value ?? "";
 
+export function availableThemebooks(records, category, savedValue = "") {
+    const selected = normalizeCategory(category);
+    const names = new Map();
+    for (const record of records) {
+        if (record.visible === false) continue;
+        let name;
+        let type;
+        if (record.type === "themebook" && !record.system?.options?.isStoryTheme) {
+            name = record.name?.trim();
+            type = record.system?.type;
+        } else if (record.type === "themekit") {
+            // Existing source kits can also declare themebook names (e.g.
+            // Affiliation). Keep these definitions compatible with the system.
+            name = record.system?.themekit_type?.trim();
+            type = record.system?.themebook_type;
+        } else continue;
+        if (name && selected && normalizeCategory(type) === selected) {
+            const key = name.toLocaleLowerCase();
+            if (!names.has(key)) names.set(key, name);
+        }
+    }
+    // Preserve an existing saved value without adding unrelated source options.
+    if (savedValue?.trim()) names.set(savedValue.trim().toLocaleLowerCase(), savedValue.trim());
+    return [...names.values()].sort((a, b) => a.localeCompare(b));
+}
+
+export async function loadThemebookSources(settings, worldItems, packs) {
+    const records = [];
+    if (settings.get(systemId, "themekitIncludeWorldItems") !== false) {
+        records.push(...worldItems.filter(item => item.visible !== false));
+    }
+    const allowed = settings.get(systemId, "themekitSourcePacks");
+    // Match the system: an empty allowlist means all visible Item packs.
+    const sources = packs.filter(pack => pack.documentName === "Item" && pack.visible &&
+        (!Array.isArray(allowed) || !allowed.length || allowed.includes(pack.collection)));
+    const results = await Promise.allSettled(sources.map(pack => pack.getIndex({fields: [
+        "name", "type", "system.type", "system.options.isStoryTheme",
+        "system.themebook_type", "system.themekit_type",
+    ]})));
+    for (const result of results) {
+        if (result.status === "fulfilled") records.push(...result.value);
+        else console.warn("Otherscape themebook choices: unable to read a selected source.", result.reason);
+    }
+    return records;
+}
+
+Hooks.on("renderMistEngineItemThemekitSheet", async (app, element) => {
+    if (game.system.id !== systemId) return;
     const input = element.querySelector('input[name="system.themekit_type"]');
     const category = element.querySelector('select[name="system.themebook_type"]');
     if (!input || !category) return;
@@ -9,28 +62,20 @@ Hooks.on("renderMistEngineItemThemekitSheet", async (app, element) => {
     select.name = input.name;
     select.disabled = input.disabled || input.readOnly || !app.document.isOwner;
     select.setAttribute("aria-label", game.i18n.localize("OTHERSCAPE_MIST_SKIN.ThemebookChoice"));
-
-    let kits = [];
+    const initialCategory = normalizeCategory(app.document.system.themebook_type);
+    let current = input.value || "";
+    let records = [];
     const refresh = () => {
-        const value = select.options.length ? select.value : input.value || "";
-        const names = new Map();
-        for (const kit of kits) {
-            const name = kit.system.themekit_type?.trim();
-            if (kit.system.themebook_type === category.value && name) {
-                const key = name.toLocaleLowerCase();
-                if (!names.has(key)) names.set(key, name);
-            }
-        }
-        // Existing or custom values must remain representable during form edits.
-        if (value) names.set(value.toLocaleLowerCase(), value);
+        const sameCategory = normalizeCategory(category.value) === initialCategory;
+        const names = availableThemebooks(records, category.value, sameCategory ? current : "");
         select.replaceChildren();
-        for (const name of ["", ...Array.from(names.values()).sort((a, b) => a.localeCompare(b))]) {
+        for (const name of ["", ...names]) {
             const option = element.ownerDocument.createElement("option");
             option.value = name;
             option.textContent = name || "—";
             select.add(option);
         }
-        select.value = value;
+        select.value = names.includes(current) ? current : "";
     };
     refresh();
     input.replaceWith(select);
@@ -40,22 +85,7 @@ Hooks.on("renderMistEngineItemThemekitSheet", async (app, element) => {
     typeRow.classList.add("os-themekit-type-row");
     element.querySelector(".item-header")?.classList.add("os-themekit-header");
     category.addEventListener("change", refresh);
-
-    const includeWorld = game.settings.get("mist-engine-fvtt", "themekitIncludeWorldItems") !== false;
-    const allowedPacks = game.settings.get("mist-engine-fvtt", "themekitSourcePacks");
-    kits = includeWorld ? game.items.filter(item => item.type === "themekit" && item.visible) : [];
-
-    const packs = game.packs.filter(pack =>
-        pack.documentName === "Item" && pack.visible &&
-        (!Array.isArray(allowedPacks) || !allowedPacks.length || allowedPacks.includes(pack.collection))
-    );
-    const results = await Promise.allSettled(packs.map(pack => pack.getDocuments()));
-    for (const result of results) {
-        if (result.status === "fulfilled") {
-            kits.push(...result.value.filter(item => item.type === "themekit" && item.visible));
-        } else {
-            console.warn("Otherscape themebook choices: unable to read a kit source.", result.reason);
-        }
-    }
+    select.addEventListener("change", () => { current = select.value; });
+    records = await loadThemebookSources(game.settings, game.items, game.packs);
     if (element.querySelector('select[name="system.themekit_type"]') === select) refresh();
 });
