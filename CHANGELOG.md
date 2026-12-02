@@ -3,13 +3,46 @@
 Version history for :Otherscape — Mist Engine Reskin.
 
 
-## [0.1.0-alpha]
+## [0.2.7]
+
+- Restore missing power and weakness questions in character-owned Themebook editors after kit import. Resolve the source Themebook through the linked kit and configured sources, preserving existing questions, tag answers, and state.
+
+## [0.2.6]
+
+- Restore power and weakness tag choices in the attached Theme Kit browser opened from a character sheet. Render named tags from the attached kit with the native click-to-add actions and explicitly visible tag styling.
+
+## [0.2.5]
+
+- Ensure assigned Theme Kits have at least ten power-tag slots and four weakness-tag slots, displaying their Themebook questions even for blank answers. Preserve existing answers and additional tags, and keep native Add Tag controls working after the standard slots.
+
+## [0.2.4]
+
+- Center Import Theme Specials on the Themebook form.
+- Display the selected Themebook’s power-tag and weakness-tag questions above the corresponding Theme Kit answer rows, using configured sources. Leave unassigned kits unchanged.
+
+## [0.2.3]
+
+- Apply the shared header typography and borderless styling to Import Theme Specials on Themebooks and Add Special Improvement on Theme Kits.
+
+## [0.2.2]
+
+- Match Theme Kit add-tag and import controls to Themebook header typography with no borders. Place each Themebook add-tag header and Import Questions control in a single row.
+
+## [0.2.1]
+
+- Copy Theme Specials from the selected Themebook into a Theme Kit when its themebook assignment changes. Fill empty kits automatically; offer Replace or Keep Current for kits with existing specials. Resolve Themebooks from configured world and compendium sources, and leave kits unchanged when the source has no specials.
+
+## [0.2.0]
 
 ### Changed
 
+- Add a Theme Specials paste importer to Themebooks: split line-start titles at the colon, join wrapped descriptions, preview parsed entries, and append without replacing existing specials. Remove unused empty placeholder rows during import.
+
+- Add separate paste-import buttons for Themebook power-tag and weakness-tag questions. Split on question marks, strip letter prefixes, join wrapped lines, and append questions with blank answers while preserving existing entries.
+
 - Give Themebooks category-colored book-frame icons for Self, Mythos, and Noise, with a white empty book frame before assignment. Update managed defaults when the category changes and migrate existing default icons without replacing custom artwork. Theme Kit and Power Set icons remain unchanged.
 
-- Set the module version to `0.1.0-alpha` for the alpha release series.
+- Set the module version to `0.2.0`.
 - Populate the Theme Kit editor’s themebook dropdown from the Item compendiums and world-item sources selected in the system’s Theme Kit source settings. Read Themebook items as well as themebook names declared by source Theme Kits.
 - Normalize legacy LitM category aliases when matching Noise, Mythos, and Self, deduplicate names, and exclude Story Themes and inaccessible sources.
 - Preserve the existing saved choice when editing its category; do not carry incompatible choices into another category. Read requested compendium index fields instead of loading entire packs.

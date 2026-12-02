@@ -54,6 +54,9 @@ export async function loadThemebookSources(settings, worldItems, packs) {
 
 Hooks.on("renderMistEngineItemThemekitSheet", async (app, element) => {
     if (game.system.id !== systemId) return;
+    for (const control of element.querySelectorAll('button[data-action="addPowertag"], button[data-action="addWeaknesstag"], button[data-action="importCSV"], button[data-action="addSpecialImprovement"]')) {
+        control.classList.add("themebook-section-header", "os-kit-tag-control");
+    }
     const input = element.querySelector('input[name="system.themekit_type"]');
     const category = element.querySelector('select[name="system.themebook_type"]');
     if (!input || !category) return;

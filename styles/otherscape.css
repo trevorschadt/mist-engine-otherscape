@@ -798,3 +798,77 @@
 .mist-engine.sheet.themebook .box-shadowed-container:has(> .flexrow > select[name="system.color"]) {
   display: none;
 }
+
+
+/* Shared tag-section controls on Themebook and Theme Kit editors. */
+.mist-engine.sheet .os-tag-import-row {
+  display: flex;
+  flex-flow: row nowrap;
+  align-items: stretch;
+  gap: .5rem;
+  margin-block: .5rem;
+}
+
+.mist-engine.sheet .os-tag-import-row > .themebook-section-header {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .25rem;
+}
+
+.mist-engine.sheet :is(.os-kit-tag-control, .os-question-import, .os-special-import) {
+  border: 0;
+  box-shadow: none;
+  font-family: var(--litm-font-heading);
+  font-weight: inherit;
+  font-size: inherit;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  line-height: normal;
+  min-height: 0;
+  height: auto;
+  padding: 2px 4px;
+}
+
+
+.mist-engine.sheet.themebook .os-special-import {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.mist-engine.sheet.item .os-kit-question {
+  display: block;
+  margin: .5rem 0 .15rem;
+  font-family: var(--litm-font-text);
+  font-size: inherit;
+  line-height: 1.35;
+  color: inherit;
+  white-space: normal;
+}
+
+
+/* Attached-kit browser: retain visible, clickable choices independently of editor/character tag rules. */
+.mist-engine.themekit-character-app .os-attached-kit-tags {
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: .35rem;
+  min-height: 1.5em;
+}
+
+.mist-engine.themekit-character-app .os-attached-kit-tags > .os-attached-kit-tag {
+  display: inline-block !important;
+  visibility: visible !important;
+  opacity: 1;
+  padding: .15em .4em;
+  color: var(--os-ink);
+  background: var(--os-tag);
+  white-space: normal;
+}
+
+.mist-engine.themekit-character-app .os-attached-kit-tags > .os-attached-kit-tag.weakness {
+  background: var(--os-weakness);
+}

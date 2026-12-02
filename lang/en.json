@@ -374,6 +374,35 @@
       "Label": "Custom Text Color",
       "SaveError": "The custom text color could not be saved.",
       "Clear": "Clear Custom Color"
+    },
+    "QuestionImport": {
+      "Title": "Import Questions",
+      "PowerTags": "Power Tags",
+      "WeaknessTags": "Weakness Tags",
+      "Import": "Import",
+      "Instructions": "Paste questions separated by question marks (?). Letter prefixes such as A, B, and C are removed, and wrapped lines are joined. Each imported question keeps its question mark.",
+      "PasteLabel": "Questions",
+      "AppendHint": "Questions are appended to this section. Existing questions and answers are preserved; imported answers start blank.",
+      "Empty": "No questions were found.",
+      "Error": "Questions could not be imported."
+    },
+    "SpecialImport": {
+      "Title": "Import Theme Specials",
+      "Instructions": "Start each special on a new line with its title followed by a colon (:). Wrapped description lines are joined automatically. Only use a colon at the start of a line when starting a new special; keep other colons within a description line.",
+      "PasteLabel": "Theme Specials",
+      "AppendHint": "Imported specials are appended. Existing specials are preserved; unused blank rows are removed. Review the parsed entries before importing.",
+      "Preview": "Preview Specials",
+      "Review": "Check the titles and descriptions below, then import these specials.",
+      "Import": "Import",
+      "Invalid": "Each special needs a title followed by a colon and a description. Start each title on its own line.",
+      "Error": "Theme Specials could not be imported."
+    },
+    "KitSpecials": {
+      "Title": "Themebook Theme Specials",
+      "Prompt": "This Theme Kit already has Theme Specials. Replace them with the specials from the selected Themebook?",
+      "Replace": "Replace",
+      "Keep": "Keep Current",
+      "Error": "Themebook specials could not be copied to the Theme Kit."
     }
   }
 }
