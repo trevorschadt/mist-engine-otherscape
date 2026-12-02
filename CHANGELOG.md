@@ -2,6 +2,18 @@
 
 Version history for :Otherscape — Mist Engine Reskin.
 
+
+## [0.1.0-alpha]
+
+### Changed
+
+- Give Themebooks category-colored book-frame icons for Self, Mythos, and Noise, with a white empty book frame before assignment. Update managed defaults when the category changes and migrate existing default icons without replacing custom artwork. Theme Kit and Power Set icons remain unchanged.
+
+- Set the module version to `0.1.0-alpha` for the alpha release series.
+- Populate the Theme Kit editor’s themebook dropdown from the Item compendiums and world-item sources selected in the system’s Theme Kit source settings. Read Themebook items as well as themebook names declared by source Theme Kits.
+- Normalize legacy LitM category aliases when matching Noise, Mythos, and Self, deduplicate names, and exclude Story Themes and inaccessible sources.
+- Preserve the existing saved choice when editing its category; do not carry incompatible choices into another category. Read requested compendium index fields instead of loading entire packs.
+
 ## [1.10.29]
 
 - Placed locked Challenge Limit badges together above their consequences. Removed the separate name highlight and prefixed each consequence with a battery icon and its Limit name.

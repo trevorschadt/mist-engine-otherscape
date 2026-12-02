@@ -12,7 +12,7 @@ const iconPath = name => gameIconNames[name]
 const scope = "otherscape-mist-skin";
 const actors = {"litm-character": "character", "litm-fellowship-themecard": "crew", "litm-npc": "challenge"};
 const items = {backpack: "loadout", themebook: "themebook", themekit: "themekit", quintessence: "evolution", "challenge-addon": "power-set", "scene-data": "scene-data"};
-const migrationKey = "otherscapeDefaultsRestored";
+const migrationKey = "otherscapeThemebookIconsV1";
 const stock = new Set([
     "", "icons/svg/mystery-man.svg", "icons/svg/item-bag.svg", "icons/svg/mystery-man-black.svg",
     "systems/mist-engine-fvtt/assets/icons/item-themebook.svg",
@@ -23,7 +23,10 @@ const ownLegacy = new Set(
     [...Object.values(actors), ...Object.values(items), "self", "mythos", "noise"].map(name => root + name + ".svg")
 );
 const externalLegacy = new Set(Object.values(gameIconNames).map(name => gameIconsRoot + name + ".svg"));
-const isManagedIcon = path => stock.has(path ?? "") || ownLegacy.has(path) || externalLegacy.has(path);
+const themebookIcons = new Set(
+    ["unassigned", "self", "mythos", "noise"].map(category => root + "themebook-" + category + ".png")
+);
+const isManagedIcon = path => stock.has(path ?? "") || ownLegacy.has(path) || externalLegacy.has(path) || themebookIcons.has(path);
 
 export function defaultIcon(documentName, data) {
     if (documentName === "Actor") return actors[data.type] ? iconPath(actors[data.type]) : null;
@@ -35,6 +38,7 @@ export function defaultIcon(documentName, data) {
         const value = data.flags?.[scope]?.themeType;
         if (["self", "mythos", "noise"].includes(value)) category = value;
     }
+    if (data.type === "themebook") return root + "themebook-" + (category ?? "unassigned") + ".png";
     return category ? root + category + ".svg" : iconPath(items[data.type]);
 }
 
