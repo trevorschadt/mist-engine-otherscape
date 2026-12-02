@@ -2,7 +2,7 @@
   "id": "otherscape-mist-skin",
   "title": ":Otherscape \u2014 Mist Engine Reskin",
   "description": "An unofficial mythic cyberpunk visual skin and English terminology override for Mist Engine.",
-  "version": "0.2.7",
+  "version": "0.3.0",
   "compatibility": {
     "minimum": "14",
     "maximum": "14"

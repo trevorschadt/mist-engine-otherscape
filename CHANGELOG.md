@@ -3,6 +3,12 @@
 Version history for :Otherscape — Mist Engine Reskin.
 
 
+## [0.3.0]
+
+- Add distinct hexagonal Power Set icons for Self, Mythos, and Noise, plus a white unassigned icon.
+- Use clean, transparent SVG artwork for all eight Themebook and Power Set defaults, with the original category symbols inside book or hexagonal frames.
+- Update managed defaults when the category changes and migrate previous defaults, including PNG versions, while preserving custom artwork.
+
 ## [0.2.7]
 
 - Restore missing power and weakness questions in character-owned Themebook editors after kit import. Resolve the source Themebook through the linked kit and configured sources, preserving existing questions, tag answers, and state.
